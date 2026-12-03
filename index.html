@@ -256,9 +256,6 @@
                 background-color: #f8fafc;
             }
 
-        /* ============================================================ */
-        /* MINIMAL LEFT SECTION OUTLINE (NO TILE, NO SCROLLBAR, NO ICON)*/
-        /* ============================================================ */
         .page-layout {
             max-width: 1640px;
             margin: 0 auto;
@@ -607,7 +604,6 @@
             }
         }
 
-        /* STANDARDIZED HEADING HIERARCHY (ALL LEFT ALIGNED) */
         .title-with-logo {
             display: flex;
             align-items: center;
@@ -682,6 +678,52 @@
             scroll-margin-top: 76px;
         }
 
+        .inline-doc-callout {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--nau-navy);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 18px 0 28px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .inline-doc-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 240px;
+            flex: 1;
+        }
+
+            .inline-doc-info h4 {
+                color: var(--nau-navy);
+                font-size: 1.04rem;
+                margin-bottom: 2px;
+                font-family: 'Montserrat', sans-serif;
+            }
+
+            .inline-doc-info p {
+                font-size: 0.85rem;
+                color: var(--text-muted);
+                margin: 0;
+            }
+
+        .inline-doc-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+            .inline-doc-actions .btn-view, .inline-doc-actions .btn-new-tab, .inline-doc-actions .btn-download {
+                flex: 0 0 auto;
+                padding: 8px 14px;
+            }
+
         .direct-figure-item {
             margin: 24px 0;
             text-align: left;
@@ -723,7 +765,6 @@
             line-height: 1.45;
         }
 
-        /* HOVER CAPTION OVERLAY FOR VERSIONS, SIMULATIONS, MATLAB PLOTS, BUILD PHOTOS & GALLERY */
         .hover-fig-box {
             position: relative;
             display: block;
@@ -756,8 +797,7 @@
             pointer-events: none;
         }
 
-        .hover-fig-box:hover .hover-fig-caption,
-        .gallery-thumb:hover .hover-fig-caption {
+        .hover-fig-box:hover .hover-fig-caption, .gallery-thumb:hover .hover-fig-caption {
             opacity: 1;
         }
 
@@ -816,12 +856,13 @@
             }
 
         .cropped-team-photo {
-            width: 100%;
-            height: 380px;
-            object-fit: cover;
-            object-position: 50% 18%;
+            width: auto;
+            max-width: 100%;
+            max-height: 500px;
+            object-fit: contain;
             border-radius: 8px;
             display: block;
+            margin: 0 auto;
         }
 
         .team-group-title {
@@ -1075,15 +1116,21 @@
             align-items: center;
         }
 
+            .cfd-img-col .hover-fig-box {
+                width: auto;
+                max-width: 100%;
+            }
+
             .cfd-img-col img {
-                width: 100%;
+                width: auto;
+                max-width: 100%;
                 max-height: 340px;
-                object-fit: contain;
                 border-radius: 8px;
                 background: transparent;
-                border: 1px solid #e2e8f0;
-                box-shadow: 0 2px 8px rgba(0, 36, 71, 0.06);
+                border: none;
+                box-shadow: none;
                 display: block;
+                margin: 0 auto;
             }
 
         @media (max-width: 860px) {
@@ -1142,10 +1189,31 @@
                 margin: 0 auto;
             }
 
+        .front-pathlines-compare {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            margin: 18px 0 12px 0;
+        }
+
+        .front-pathlines-panel {
+            text-align: left;
+        }
+
+            .front-pathlines-panel img {
+                width: auto;
+                max-width: 100%;
+                max-height: 390px;
+                border-radius: 6px;
+                border: none;
+                display: block;
+                margin: 0 auto;
+            }
+
         .v1-clean-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 20px;
             margin-top: 16px;
         }
 
@@ -1155,28 +1223,19 @@
 
             .v1-clean-item img {
                 width: 100%;
-                height: 175px;
+                height: 190px;
                 object-fit: contain;
-                background: #ffffff;
+                background: transparent;
                 border-radius: 6px;
-                margin-bottom: 6px;
                 display: block;
             }
 
             .v1-clean-item h5 {
-                font-size: 0.92rem;
+                font-size: 0.94rem;
                 color: var(--nau-navy);
-                margin-bottom: 3px;
+                margin-bottom: 8px;
                 font-weight: 700;
                 text-align: left;
-            }
-
-            .v1-clean-item p {
-                font-size: 0.82rem;
-                color: var(--text-muted);
-                line-height: 1.35;
-                text-align: left;
-                margin-bottom: 6px;
             }
 
         .gallery-filter-bar {
@@ -1262,6 +1321,13 @@
             .gallery-thumb img.gallery-dark-bg {
                 background: #002447;
                 padding: 14px;
+                object-fit: contain;
+                aspect-ratio: 4 / 3;
+            }
+
+            .gallery-thumb img.gallery-qr-bg {
+                background: #002447;
+                padding: 10px;
                 object-fit: contain;
                 aspect-ratio: 4 / 3;
             }
@@ -1516,6 +1582,8 @@
             background-color: #ffffff;
             color: var(--nau-navy);
             border: 1px solid var(--nau-navy);
+            cursor: pointer;
+            font-family: inherit;
         }
 
             .btn-new-tab:hover {
@@ -1909,7 +1977,7 @@
 
     <div class="page-layout">
 
-        <!-- CURRENT PAGE SECTION OUTLINE SIDEBAR (WORDS ONLY, NO ICONS) -->
+        <!-- CURRENT PAGE SECTION OUTLINE SIDEBAR -->
         <aside class="side-nav-panel" id="side-nav-panel" aria-label="Jump to Section">
             <div class="side-nav-header">
                 <span class="side-nav-kicker">Jump to Section</span>
@@ -1946,6 +2014,7 @@
                     <li><button type="button" class="side-sublink" data-nav-view="raptor-mini-view" data-nav-target="mini-drawings" onclick="scrollCurrentPageSection('mini-drawings', this)">4-View Drawings</button></li>
                     <li><button type="button" class="side-sublink" data-nav-view="raptor-mini-view" data-nav-target="mini-materials" onclick="scrollCurrentPageSection('mini-materials', this)">Materials &amp; ASA Aero</button></li>
                     <li><button type="button" class="side-sublink" data-nav-view="raptor-mini-view" data-nav-target="mini-avionics" onclick="scrollCurrentPageSection('mini-avionics', this)">Avionics &amp; BOM</button></li>
+                    <li><button type="button" class="side-sublink" data-nav-view="raptor-mini-view" data-nav-target="mini-neutral-point" onclick="scrollCurrentPageSection('mini-neutral-point', this)">Neutral Point</button></li>
                     <li><button type="button" class="side-sublink" data-nav-view="raptor-mini-view" data-nav-target="mini-simulations" onclick="scrollCurrentPageSection('mini-simulations', this)">CFD &amp; MATLAB Sims</button></li>
                 </ul>
             </div>
@@ -2079,8 +2148,8 @@
                     <p style="color: var(--text-muted); margin-bottom: 18px;">
                         We are five <strong>Electrical Engineering</strong> seniors at Northern Arizona University, all active members of the <strong>NAU Rocket Club</strong>.
                     </p>
-                    <img src="figures/20261023_133642.jpg" loading="lazy" alt="Figure 3: Project RAPTOR Team at Midterm Presentation." class="cropped-team-photo">
-                    <div class="direct-figure-caption" style="margin-bottom: 24px;">Figure 3: Project RAPTOR Team at Midterm Presentation.</div>
+                    <img src="figures/IMG_20261120_1721152).jpg" loading="lazy" alt="Figure 3: Project RAPTOR Team at FEST 2026 Showcase." class="cropped-team-photo">
+                    <div class="direct-figure-caption" style="margin-bottom: 24px;">Figure 3: Project RAPTOR Team at FEST 2026 Showcase.</div>
 
                     <div class="team-group-title">RAPTOR Mini Team</div>
                     <div class="team-grid">
@@ -2198,6 +2267,21 @@
                     <img src="figures/raptor_logo.png" loading="lazy" alt="Project RAPTOR Logo" class="section-raptor-logo">
                 </div>
 
+                <div class="inline-doc-callout">
+                    <div class="inline-doc-info">
+                        <i class="fa-solid fa-file-pdf doc-icon-pdf"></i>
+                        <div>
+                            <h4>RAPTOR Mini Preliminary Design Review (PDR)</h4>
+                            <p>Preliminary design review covering RAPTOR Mini airframe CAD, wing swivel mechanics, avionics, and CFD/stability analysis.</p>
+                        </div>
+                    </div>
+                    <div class="inline-doc-actions">
+                        <a href="RAPTOR_Mini_Preliminary_Design_Review.pdf" target="_blank" rel="noopener" class="btn-view"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open PDR (PDF)</a>
+                        <button type="button" class="btn-new-tab" onclick="openDocInViewer('RAPTOR_Mini_Preliminary_Design_Review.pdf', 'RAPTOR Mini Preliminary Design Review (PDF)', 'btn-tab-mini-pdr')"><i class="fa-solid fa-eye"></i> View in Documents</button>
+                        <a href="RAPTOR_Mini_Preliminary_Design_Review.pdf" download="RAPTOR_Mini_Preliminary_Design_Review.pdf" class="btn-download"><i class="fa-solid fa-download"></i> Download</a>
+                    </div>
+                </div>
+
                 <div class="direct-figure-item jump-target" id="mini-exploded" style="margin-top: 10px;">
                     <h4 class="subheading-title">RAPTOR Mini Exploded Modular Assembly</h4>
                     <p>
@@ -2270,11 +2354,15 @@
                         <img src="figures/Capture57.PNG" loading="lazy" data-hover-caption="true" alt="Figure 17: Version 2 wing cross-section view showing internal channels for the carbon fiber reinforcement rods." class="direct-figure-img" style="max-height: 260px;">
                     </div>
                     <div class="v0-images-container v2-photos-row" style="margin-top: 18px;">
-                        <img src="figures/20261120_082030(0).jpg" loading="lazy" data-hover-caption="true" alt="Figure 18: Assembled Version 2 RAPTOR Mini printed in ASA Aero and PETG (isometric view).">
-                        <img src="figures/20261120_082030.jpg" loading="lazy" data-hover-caption="true" alt="Figure 19: Version 2 RAPTOR Mini showing white ASA Aero body and gray PETG parts.">
-                        <img src="figures/20261120_082043.jpg" loading="lazy" data-hover-caption="true" alt="Figure 20: Top-down planform view of the assembled Version 2 RAPTOR Mini.">
-                        <img src="figures/20261120_082055.jpg" loading="lazy" data-hover-caption="true" alt="Figure 21: Overhead view of Version 2 RAPTOR Mini showing wing geometry and ailerons.">
-                        <img src="figures/20261120_082108.jpg" loading="lazy" data-hover-caption="true" alt="Figure 22: Front view of Version 2 RAPTOR Mini showing nose cooling grill vents and winglets.">
+                        <img src="figures/20261117_114936.jpg" loading="lazy" data-hover-caption="true" alt="Figure 18: Version 2 3D-printed wing pivot mount and retention hardware assembly.">
+                        <img src="figures/20261117_114956.jpg" loading="lazy" data-hover-caption="true" alt="Figure 19: Version 2 PETG fuselage housing alongside wing swivel plate and hardware.">
+                        <img src="figures/20261117_133704.jpg" loading="lazy" data-hover-caption="true" alt="Figure 20: Fitting and clearing the Bambu Lab ASA Aero nosecone cooling vents.">
+                        <img src="figures/20261119_153600.jpg" loading="lazy" data-hover-caption="true" alt="Figure 21: Assembled RAPTOR Mini Version 2 prototype on the workshop bench.">
+                    </div>
+                    <div class="v0-images-container v2-photos-row" style="margin-top: 18px;">
+                        <img src="figures/20261120_082030.jpg" loading="lazy" data-hover-caption="true" alt="Figure 22: Version 2 RAPTOR Mini showing white ASA Aero body and gray PETG parts.">
+                        <img src="figures/20261120_082055.jpg" loading="lazy" data-hover-caption="true" alt="Figure 23: Overhead view of Version 2 RAPTOR Mini showing wing geometry and ailerons.">
+                        <img src="figures/20261120_082108.jpg" loading="lazy" data-hover-caption="true" alt="Figure 24: Front view of Version 2 RAPTOR Mini showing nose cooling grill vents and winglets.">
                     </div>
                     <h4 class="subheading-title">Avionics Cooling Vents &amp; Ailerons</h4>
                     <p style="font-size: 0.92rem; line-height: 1.7; color: var(--text-dark);">
@@ -2286,13 +2374,13 @@
                 <div class="clean-two-col-grid">
                     <div class="clean-figure-col">
                         <h5 class="figure-label">Flight Configuration</h5>
-                        <img src="figures/v2FlightOrientation4-View.png" loading="lazy" alt="Figure 23: RAPTOR Mini 4-view drawing in flight configuration.">
-                        <div class="direct-figure-caption">Figure 23: RAPTOR Mini 4-view drawing in flight configuration.</div>
+                        <img src="figures/v2FlightOrientation4-View.png" loading="lazy" alt="Figure 25: RAPTOR Mini 4-view drawing in flight configuration.">
+                        <div class="direct-figure-caption">Figure 25: RAPTOR Mini 4-view drawing in flight configuration.</div>
                     </div>
                     <div class="clean-figure-col">
                         <h5 class="figure-label">Stowed Launch Configuration</h5>
-                        <img src="figures/v2LaunchOrientation4-View.png" loading="lazy" alt="Figure 24: RAPTOR Mini 4-view drawing in stowed launch configuration.">
-                        <div class="direct-figure-caption">Figure 24: RAPTOR Mini 4-view drawing in stowed launch configuration.</div>
+                        <img src="figures/v2LaunchOrientation4-View.png" loading="lazy" alt="Figure 26: RAPTOR Mini 4-view drawing in stowed launch configuration.">
+                        <div class="direct-figure-caption">Figure 26: RAPTOR Mini 4-view drawing in stowed launch configuration.</div>
                     </div>
                 </div>
 
@@ -2309,8 +2397,8 @@
                     </ul>
 
                     <div class="direct-figure-item" style="margin: 18px 0 14px 0;">
-                        <img src="figures/IMG_20261110_1946282.jpg" loading="lazy" alt="Figure 25: This is our first time printing ASA Aero, and it weighs 194 grams." class="direct-figure-img" style="max-height: 360px;">
-                        <div class="direct-figure-caption">Figure 25: This is our first time printing ASA Aero, and it weighs 194 grams.</div>
+                        <img src="figures/IMG_20261110_1946282.jpg" loading="lazy" alt="Figure 27: This is our first time printing ASA Aero, and it weighs 194 grams." class="direct-figure-img" style="max-height: 360px;">
+                        <div class="direct-figure-caption">Figure 27: This is our first time printing ASA Aero, and it weighs 194 grams.</div>
                     </div>
 
                     <p style="font-size: 0.94rem; line-height: 1.7; margin-bottom: 20px;">
@@ -2409,8 +2497,20 @@
 
                     <div class="direct-schematic-wrap">
                         <h5 class="figure-label">Avionics Schematic</h5>
-                        <img src="figures/RAPTOR_Mini_Schematic.png" loading="lazy" alt="Figure 26: RAPTOR Mini avionics electrical schematic.">
-                        <div class="direct-figure-caption">Figure 26: RAPTOR Mini avionics electrical schematic.</div>
+                        <img src="figures/RAPTOR_Mini_Schematic.png" loading="lazy" alt="Figure 28: RAPTOR Mini avionics electrical schematic.">
+                        <div class="direct-figure-caption">Figure 28: RAPTOR Mini avionics electrical schematic.</div>
+                    </div>
+                </div>
+
+                <div class="section-block jump-target" id="mini-neutral-point">
+                    <h3 class="subsection-title">RAPTOR Mini Neutral Point</h3>
+                    <p style="font-size: 0.95rem; line-height: 1.75; margin-bottom: 16px;">
+                        Using ANSYS aerodynamic moment and force sweeps processed in MATLAB, the exact neutral point of the RAPTOR Mini is located 6.94 in behind the nose tip.
+                    </p>
+
+                    <div class="direct-figure-item" style="margin: 18px 0 24px 0;">
+                        <img src="Simulationfiles/RaptorMiniV2/Neutual_point_MATLAB.png" loading="lazy" alt="Figure 29: RAPTOR Mini neutral point, static margin about CG, and cruise lift and efficiency curves plotted in MATLAB." class="direct-figure-img" style="max-height: 400px;">
+                        <div class="direct-figure-caption">Figure 29: RAPTOR Mini neutral point, static margin about CG, and cruise lift and efficiency curves plotted in MATLAB.</div>
                     </div>
                 </div>
 
@@ -2434,14 +2534,14 @@
                     </p>
 
                     <div class="direct-figure-item" style="margin: 18px 0 32px 0;">
-                        <img src="Simulationfiles/RaptorMiniV2/PulsePathlinesv2.gif" loading="lazy" data-hover-caption="true" alt="Figure 27: Animated pathline pulses across the RAPTOR Mini V2." class="direct-figure-img" style="max-height: 480px; width: 100%; max-width: 920px; background: #0b1329; border-radius: 8px;">
+                        <img src="Simulationfiles/RaptorMiniV2/PulsePathlinesv2.gif" loading="lazy" data-hover-caption="true" alt="Figure 30: Animated pathline pulses across the RAPTOR Mini V2." class="direct-figure-img" style="max-height: 480px; width: 100%; max-width: 920px; background: #0b1329; border-radius: 8px;">
                     </div>
 
                     <div class="direct-figure-item" style="margin: 28px 0;">
                         <p>
                             After getting the data from ANSYS we graphed the results in MATLAB below. On the left is the V2 lift vs speed, and we can see this grow exponentially. Then in the middle is the same but with drag and notice how the 12 AOA gets more as the speed increases. Then at the right is the efficiency and that's lift over drag, as we can see that at 4 degrees the efficiency is substantially higher than the 12 degree angle of attack. At a 30 mph cruise angle the glider makes 3.7 N of lift force and that can lift a glider that has a mass of 377 grams.
                         </p>
-                        <img src="Simulationfiles/RaptorMiniV2/RaptorMiniV2Aerodynamics.png" loading="lazy" data-hover-caption="true" alt="Figure 28: RAPTOR Mini V2 lift, drag, and lift-to-drag efficiency results from ANSYS graphed in MATLAB." class="direct-figure-img" style="max-height: 380px;">
+                        <img src="Simulationfiles/RaptorMiniV2/RaptorMiniV2Aerodynamics.png" loading="lazy" data-hover-caption="true" alt="Figure 31: RAPTOR Mini V2 lift, drag, and lift-to-drag efficiency results from ANSYS graphed in MATLAB." class="direct-figure-img" style="max-height: 380px;">
                     </div>
 
                     <h3 class="subsection-title" style="margin-top: 35px;">Visual Airflow Images</h3>
@@ -2456,7 +2556,7 @@
                                 <p>On the V2 we have velocity ribbons that are color coded tracking the air acceleration around the V2. We can see the air glide smoothly over the V2 main wing, tail wings and the fuselage.</p>
                             </div>
                             <div class="cfd-img-col">
-                                <img src="Simulationfiles/RaptorMiniV2/velocityPathlines.png" loading="lazy" data-hover-caption="true" alt="Figure 29: Velocity pathline ribbons around the RAPTOR Mini V2.">
+                                <img src="Simulationfiles/RaptorMiniV2/velocityPathlines.png" loading="lazy" data-hover-caption="true" alt="Figure 32: Velocity pathline ribbons around the RAPTOR Mini V2.">
                             </div>
                         </div>
 
@@ -2466,7 +2566,7 @@
                                 <p>This shows the pressure contour on the V2 when it's flying. With the pressure contour we can actually see low pressure on top of the main wing with blue color on the top. This means that the wing is generating lift with lower pressure air on top of the plane and higher-pressure air on the bottom of the plane.</p>
                             </div>
                             <div class="cfd-img-col">
-                                <img src="Simulationfiles/RaptorMiniV2/StaticPressureContor.png" loading="lazy" data-hover-caption="true" alt="Figure 30: Upper wing static pressure contour showing low-pressure suction.">
+                                <img src="Simulationfiles/RaptorMiniV2/StaticPressureContor.png" loading="lazy" data-hover-caption="true" alt="Figure 33: Upper wing static pressure contour showing low-pressure suction.">
                             </div>
                         </div>
 
@@ -2476,17 +2576,17 @@
                                 <p>Now we turned the plane to see the underside with the same contour, and we can see most of the V2 is green and yellow. This means that there is a higher pressure (green and yellow) on the bottom of the V2 compared to the top (blue and cyan).</p>
                             </div>
                             <div class="cfd-img-col">
-                                <img src="Simulationfiles/RaptorMiniV2/StaticPressureContorUnderSide.png" loading="lazy" data-hover-caption="true" alt="Figure 31: Underside static pressure contour showing higher pressure beneath the wing.">
+                                <img src="Simulationfiles/RaptorMiniV2/StaticPressureContorUnderSide.png" loading="lazy" data-hover-caption="true" alt="Figure 34: Underside static pressure contour showing higher pressure beneath the wing.">
                             </div>
                         </div>
 
                         <div class="cfd-staggered-row">
                             <div class="cfd-text-col">
                                 <h4 class="subheading-title" style="margin-top: 0;">4. Stability: Centerline Velocity Magnitude contour</h4>
-                                <p>This post CFD shows the velocity magnitude right down the middle of the V2 with the mesh still drawn in. This shows the low velocity at the tail end with the blue to green transition contour. Also, there is a higher velocity magnitude around the transition from the nose to the fuselage.</p>
+                                <p>This post CFD shows the velocity magnitude right down the centerline of the V2. This shows the low velocity at the tail end with the blue to green transition contour. Also, there is a higher velocity magnitude around the transition from the nose to the fuselage.</p>
                             </div>
                             <div class="cfd-img-col">
-                                <img src="Simulationfiles/RaptorMiniV2/MagVelocityContorSide.png" loading="lazy" data-hover-caption="true" alt="Figure 32: Centerline velocity magnitude contour with CFD mesh.">
+                                <img src="Simulationfiles/RaptorMiniV2/vectorsymmetry.png" loading="lazy" data-hover-caption="true" alt="Figure 35: Centerline velocity magnitude contour slice of the RAPTOR Mini V2.">
                             </div>
                         </div>
 
@@ -2496,7 +2596,7 @@
                                 <p>This shows the skin friction from the air moving across V2 in units of pressure. The contour shows red for the highest shear stress and blue for the least amount. We can see the nose and the back fuselage being blue, which means not as much air is flying past those sections as the top of the main wing.</p>
                             </div>
                             <div class="cfd-img-col">
-                                <img src="Simulationfiles/RaptorMiniV2/WallShearStressContor.png" loading="lazy" data-hover-caption="true" alt="Figure 33: Skin friction and wall shear stress contour across the V2 airframe.">
+                                <img src="Simulationfiles/RaptorMiniV2/WallShearStressContor.png" loading="lazy" data-hover-caption="true" alt="Figure 36: Skin friction and wall shear stress contour across the V2 airframe.">
                             </div>
                         </div>
 
@@ -2506,7 +2606,7 @@
                                 <p>Pressure pathlines over the RAPTOR Mini V2, with blue representing low pressure and red highlighting the high pressure. We can see the green pathlines past the wings showing that the pressure is normal after the main wing.</p>
                             </div>
                             <div class="cfd-img-col">
-                                <img src="Simulationfiles/RaptorMiniV2/pressurePathlines.png" loading="lazy" data-hover-caption="true" alt="Figure 34: Pressure pathlines across the RAPTOR Mini V2 wing and fuselage.">
+                                <img src="Simulationfiles/RaptorMiniV2/pressurePathlines.png" loading="lazy" data-hover-caption="true" alt="Figure 37: Pressure pathlines across the RAPTOR Mini V2 wing and fuselage.">
                             </div>
                         </div>
                     </div>
@@ -2520,22 +2620,39 @@
                         <div class="comparison-plot-item">
                             <h5 class="figure-label">Glide Efficiency Comparison</h5>
                             <p>This compares the lift to drag ratio for all simulated speeds. The dashed line is the V2 while the solid line is the V1. This is at the 4 degree angle of attack.</p>
-                            <img src="Simulationfiles/EfficiencyComparisonMini V1vsMiniV2.png" loading="lazy" data-hover-caption="true" alt="Figure 35: Glide efficiency comparison between V1 and V2 at 4-degree angle of attack.">
+                            <img src="Simulationfiles/EfficiencyComparisonMini V1vsMiniV2.png" loading="lazy" data-hover-caption="true" alt="Figure 38: Glide efficiency comparison between V1 and V2 at 4-degree angle of attack.">
                         </div>
                         <div class="comparison-plot-item">
                             <h5 class="figure-label">Efficiency Gain</h5>
                             <p>This shows the efficiency gain from V1 to V2. We can see the efficiency increase at the lower speeds and then decrease at the higher speeds.</p>
-                            <img src="Simulationfiles/EfficiencyGain.png" loading="lazy" data-hover-caption="true" alt="Figure 36: Percent efficiency gain from Version 1 to Version 2.">
+                            <img src="Simulationfiles/EfficiencyGain.png" loading="lazy" data-hover-caption="true" alt="Figure 39: Percent efficiency gain from Version 1 to Version 2.">
                         </div>
                         <div class="comparison-plot-item">
                             <h5 class="figure-label">Lift Force</h5>
                             <p>The dashed line is the V2 while the solid line is V1. The V2 lift is slightly better for the lower angle of attack than the V1.</p>
-                            <img src="Simulationfiles/Mini V1vsMiniV2.png" loading="lazy" data-hover-caption="true" alt="Figure 37: Lift force comparison between Version 1 and Version 2.">
+                            <img src="Simulationfiles/Mini V1vsMiniV2.png" loading="lazy" data-hover-caption="true" alt="Figure 40: Lift force comparison between Version 1 and Version 2.">
                         </div>
                         <div class="comparison-plot-item">
                             <h5 class="figure-label">Drag Force</h5>
                             <p>The dashed line is the V2 while the solid line is V1. The V2 drag is slightly worse than the V1, but V2 was simulated with no air channels so we are expecting less drag because air should be able to go through the fuselage.</p>
-                            <img src="Simulationfiles/Mini V1vsMiniV2drag.png" loading="lazy" data-hover-caption="true" alt="Figure 38: Drag force comparison between Version 1 and Version 2.">
+                            <img src="Simulationfiles/Mini V1vsMiniV2drag.png" loading="lazy" data-hover-caption="true" alt="Figure 41: Drag force comparison between Version 1 and Version 2.">
+                        </div>
+                    </div>
+
+                    <h4 class="subheading-title" style="margin-top: 28px;">Full-Plane Front Velocity Pathlines: V2 vs. V1</h4>
+                    <p style="font-size: 0.94rem; color: var(--text-dark); margin-bottom: 14px;">
+                        Direct comparison of the full-rake velocity pathlines across the entire wingspan, with Version 2 (top) stacked above Version 1 (bottom).
+                    </p>
+                    <div class="front-pathlines-compare">
+                        <div class="front-pathlines-panel">
+                            <h5 class="figure-label">RAPTOR Mini V2 (Full-Plane Front Pathlines)</h5>
+                            <img src="Simulationfiles/RaptorMiniV2/velocityPathlines_front_wholeplane.png" loading="lazy" alt="Figure 42: RAPTOR Mini V2 front-view full-plane velocity pathlines.">
+                            <div class="direct-figure-caption">Figure 42: RAPTOR Mini V2 front-view full-plane velocity pathlines.</div>
+                        </div>
+                        <div class="front-pathlines-panel">
+                            <h5 class="figure-label">RAPTOR Mini V1 (Full-Plane Front Pathlines)</h5>
+                            <img src="Simulationfiles/RaptorMiniV1/front.png" loading="lazy" alt="Figure 43: RAPTOR Mini V1 front-view full-plane velocity pathlines.">
+                            <div class="direct-figure-caption">Figure 43: RAPTOR Mini V1 front-view full-plane velocity pathlines.</div>
                         </div>
                     </div>
                 </div>
@@ -2545,33 +2662,37 @@
                 <div class="section-block">
                     <h3 class="subsection-title" style="margin-top: 10px;">RAPTOR Mini Version 1 Simulations</h3>
                     <p style="font-size: 0.95rem; color: var(--text-dark); margin-bottom: 18px;">
-                        Before designing V2 we simulated V1 to see our baseline results, and we also got some flowline images.
+                        Before designing V2 we simulated V1 to see our baseline results, and captured the corresponding ANSYS post-processing flow visuals below.
                     </p>
 
                     <div class="direct-figure-item" style="margin: 15px 0 25px 0;">
-                        <img src="Simulationfiles/RaptorMiniV1/RaptorMiniV1Aerodynamics.png" loading="lazy" data-hover-caption="true" alt="Figure 39: RAPTOR Mini V1 baseline lift, drag, and lift-to-drag efficiency curves." class="direct-figure-img" style="max-height: 350px;">
+                        <img src="Simulationfiles/RaptorMiniV1/RaptorMiniV1Aerodynamics.png" loading="lazy" data-hover-caption="true" alt="Figure 44: RAPTOR Mini V1 baseline lift, drag, and lift-to-drag efficiency curves." class="direct-figure-img" style="max-height: 350px;">
                     </div>
 
                     <div class="v1-clean-grid">
                         <div class="v1-clean-item">
-                            <h5 class="figure-label">3D Airflow Streamlines</h5>
-                            <p>Baseline 3D airflow over the V1 fuselage and wing.</p>
-                            <img src="Simulationfiles/RaptorMiniV1/FFFiso.png" loading="lazy" data-hover-caption="true" alt="Figure 40: Version 1 3D airflow streamlines over the fuselage and wing.">
+                            <h5 class="figure-label">1. Velocity Pathlines</h5>
+                            <img src="Simulationfiles/RaptorMiniV1/velolctiy_Pathlines.png" loading="lazy" data-hover-caption="true" alt="Figure 45: RAPTOR Mini V1 velocity pathlines.">
                         </div>
                         <div class="v1-clean-item">
-                            <h5 class="figure-label">Top-Down Wing Alignment</h5>
-                            <p>Attached airflow across the 30-inch span.</p>
-                            <img src="Simulationfiles/RaptorMiniV1/topdown.png" loading="lazy" data-hover-caption="true" alt="Figure 41: Version 1 top-down wing airflow alignment.">
+                            <h5 class="figure-label">2. Upper Wing Static Pressure</h5>
+                            <img src="Simulationfiles/RaptorMiniV1/pressure_contour_iso.png" loading="lazy" data-hover-caption="true" alt="Figure 46: RAPTOR Mini V1 upper surface static pressure contour.">
                         </div>
                         <div class="v1-clean-item">
-                            <h5 class="figure-label">Frontal Inflow Split</h5>
-                            <p>Airflow division around the nose and leading edges.</p>
-                            <img src="Simulationfiles/RaptorMiniV1/front.png" loading="lazy" data-hover-caption="true" alt="Figure 42: Version 1 frontal inflow split around the nose and leading edges.">
+                            <h5 class="figure-label">3. Underside Static Pressure</h5>
+                            <img src="Simulationfiles/RaptorMiniV1/pressure_contour_lower.png" loading="lazy" data-hover-caption="true" alt="Figure 47: RAPTOR Mini V1 underside static pressure contour.">
                         </div>
                         <div class="v1-clean-item">
-                            <h5 class="figure-label">Winglet Vortex Control</h5>
-                            <p>Upturned wingtips reducing tip vortex drag.</p>
-                            <img src="Simulationfiles/RaptorMiniV1/wingtip.png" loading="lazy" data-hover-caption="true" alt="Figure 43: Version 1 winglet vortex control streamlines.">
+                            <h5 class="figure-label">4. Centerline Velocity Contour</h5>
+                            <img src="Simulationfiles/RaptorMiniV1/velocity_contour_slice.png" loading="lazy" data-hover-caption="true" alt="Figure 48: RAPTOR Mini V1 centerline velocity magnitude contour.">
+                        </div>
+                        <div class="v1-clean-item">
+                            <h5 class="figure-label">5. Wall Shear Stress</h5>
+                            <img src="Simulationfiles/RaptorMiniV1/shear_stress_contour.png" loading="lazy" data-hover-caption="true" alt="Figure 49: RAPTOR Mini V1 wall shear stress contour.">
+                        </div>
+                        <div class="v1-clean-item">
+                            <h5 class="figure-label">6. Pressure Pathlines</h5>
+                            <img src="Simulationfiles/RaptorMiniV1/Pressure_Pathlines.png" loading="lazy" data-hover-caption="true" alt="Figure 50: RAPTOR Mini V1 pressure pathlines.">
                         </div>
                     </div>
                 </div>
@@ -2589,8 +2710,8 @@
                     <p>
                         Here is a longitudinal cross-section profile of the rocket airframe showing the forward translucent payload bay, internal deployment rail mounting track, and folded RAPTOR Mini stowed inside.
                     </p>
-                    <img src="figures/Capture44.PNG" loading="lazy" alt="Figure 44: Full Side View showing the forward nosecone, payload bay, and fin section." class="direct-figure-img">
-                    <div class="direct-figure-caption">Figure 44: Full Side View showing the forward nosecone, payload bay, and fin section.</div>
+                    <img src="figures/Capture44.PNG" loading="lazy" alt="Figure 51: Full Side View showing the forward nosecone, payload bay, and fin section." class="direct-figure-img">
+                    <div class="direct-figure-caption">Figure 51: Full Side View showing the forward nosecone, payload bay, and fin section.</div>
                 </div>
 
                 <div class="model-viewer-section jump-target" id="rocket-3d">
@@ -2616,8 +2737,8 @@
                         <p>
                             Here we have the engineering drawing of the RAPTOR launch vehicle showing dimensions of the RAPTOR Mega:
                         </p>
-                        <img src="figures/RAPTOR3-View.png" loading="lazy" alt="Figure 45: RAPTOR Rocket Engineering Drawing - Overall Height: 110.0 in | Body Diameter: 7.51 in | Fin Span Width: 20.0 in." class="direct-figure-img">
-                        <div class="direct-figure-caption">Figure 45: RAPTOR Rocket Engineering Drawing - Overall Height: 110.0 in | Body Diameter: 7.51 in | Fin Span Width: 20.0 in.</div>
+                        <img src="figures/RAPTOR3-View.png" loading="lazy" alt="Figure 52: RAPTOR Rocket Engineering Drawing - Overall Height: 110.0 in | Body Diameter: 7.51 in | Fin Span Width: 20.0 in." class="direct-figure-img">
+                        <div class="direct-figure-caption">Figure 52: RAPTOR Rocket Engineering Drawing - Overall Height: 110.0 in | Body Diameter: 7.51 in | Fin Span Width: 20.0 in.</div>
                     </div>
 
                     <div class="direct-figure-item">
@@ -2628,13 +2749,13 @@
                         <div class="clean-two-col-grid">
                             <div class="clean-figure-col">
                                 <h5 class="figure-label">Full Rocket</h5>
-                                <img src="figures/Capture37.PNG" loading="lazy" alt="Figure 46: Full RAPTOR Mega rocket isometric CAD assembly.">
-                                <div class="direct-figure-caption">Figure 46: Full RAPTOR Mega rocket isometric CAD assembly.</div>
+                                <img src="figures/Capture37.PNG" loading="lazy" alt="Figure 53: Full RAPTOR Mega rocket isometric CAD assembly.">
+                                <div class="direct-figure-caption">Figure 53: Full RAPTOR Mega rocket isometric CAD assembly.</div>
                             </div>
                             <div class="clean-figure-col">
                                 <h5 class="figure-label">Full Rocket with Transparent Payload Bay</h5>
-                                <img src="figures/Capture47.PNG" loading="lazy" alt="Figure 47: Full RAPTOR Mega rocket with transparent payload bay showing stowed glider.">
-                                <div class="direct-figure-caption">Figure 47: Full RAPTOR Mega rocket with transparent payload bay showing stowed glider.</div>
+                                <img src="figures/Capture47.PNG" loading="lazy" alt="Figure 54: Full RAPTOR Mega rocket with transparent payload bay showing stowed glider.">
+                                <div class="direct-figure-caption">Figure 54: Full RAPTOR Mega rocket with transparent payload bay showing stowed glider.</div>
                             </div>
                         </div>
                     </div>
@@ -2706,8 +2827,8 @@
 
                     <div class="direct-schematic-wrap">
                         <h5 class="figure-label">Avionics Schematic</h5>
-                        <img src="figures/RAPTOR_Schematic.png" loading="lazy" alt="Figure 48: RAPTOR Mega rocket avionics electrical schematic.">
-                        <div class="direct-figure-caption">Figure 48: RAPTOR Mega rocket avionics electrical schematic.</div>
+                        <img src="figures/RAPTOR_Schematic.png" loading="lazy" alt="Figure 55: RAPTOR Mega rocket avionics electrical schematic.">
+                        <div class="direct-figure-caption">Figure 55: RAPTOR Mega rocket avionics electrical schematic.</div>
                     </div>
                 </div>
 
@@ -2734,25 +2855,25 @@
                     </p>
 
                     <div class="true-gallery-grid">
-                        <img src="figures/IMG_20261105_2100048.jpg" loading="lazy" alt="Figure 49: 3D-printed internal spoke-hub rotation alignment mounts.">
-                        <img src="figures/20261104_150920.jpg" loading="lazy" alt="Figure 50: Rocket body tube mounted on horizontal PVC rotation mandrel.">
-                        <img src="figures/IMG_20261105_121741.jpg" loading="lazy" alt="Figure 51: Wrapping dry fiberglass cloth around the airframe tube.">
-                        <img src="figures/IMG_20261105_121746.jpg" loading="lazy" alt="Figure 52: Initial epoxy resin wet-out on fiberglass cloth.">
-                        <img src="figures/IMG_20261105_210004_3.jpg" loading="lazy" alt="Figure 53: Checking airframe alignment on rotation mandrel.">
-                        <img src="figures/IMG_20261105_210004_5.jpg" loading="lazy" alt="Figure 54: Spreading and squeegeeing epoxy resin across fiberglass weave.">
-                        <img src="figures/IMG_20261105_210004_9).jpg" loading="lazy" alt="Figure 55: Full airframe fiberglass layup in progress.">
-                        <img src="figures/IMG_20261105_210004_10).jpg" loading="lazy" alt="Figure 56: Rotating the airframe tube on sawhorse stand while curing.">
-                        <img src="figures/IMG_20261105_210004_14).jpg" loading="lazy" alt="Figure 57: Inspecting fiberglass lamination and resin saturation.">
-                        <img src="figures/IMG_20261105_210004_15).jpg" loading="lazy" alt="Figure 58: Finished composite fiberglass layer curing on mandrel.">
-                        <img src="figures/IMG_20261105_210004_16).jpg" loading="lazy" alt="Figure 59: Smoothing the fiberglass seam along the body tube.">
-                        <img src="figures/IMG_20261110_1946283.jpg" loading="lazy" alt="Figure 60: Assembling and clamping wooden rocket fin cores.">
-                        <img src="figures/IMG_20261110_1946284.jpg" loading="lazy" alt="Figure 61: Three cut wooden rocket fins prior to fiberglassing.">
-                        <img src="figures/IMG_20261110_194628.jpg" loading="lazy" alt="Figure 62: Measuring and cutting wood fin cores.">
-                        <img src="figures/IMG_20261113_122334.jpg" loading="lazy" alt="Figure 63: Assembling the 54 mm motor mount tube and centering rings.">
-                        <img src="figures/IMG_20261113_1223341).jpg" loading="lazy" alt="Figure 64: Motor mount tube with wooden centering rings installed.">
-                        <img src="figures/IMG_20261113_1223342).jpg" loading="lazy" alt="Figure 65: Wooden rocket fins clamped flat during lamination.">
-                        <img src="figures/IMG_20261113_1223343).jpg" loading="lazy" alt="Figure 66: Fiberglass cloth layered over wooden fin core.">
-                        <img src="figures/IMG_20261113_1223344).jpg" loading="lazy" alt="Figure 67: Applying epoxy and fiberglass layers onto wooden rocket fins.">
+                        <img src="figures/IMG_20261105_2100048.jpg" loading="lazy" alt="Figure 56: 3D-printed internal spoke-hub rotation alignment mounts.">
+                        <img src="figures/20261104_150920.jpg" loading="lazy" alt="Figure 57: Rocket body tube mounted on horizontal PVC rotation mandrel.">
+                        <img src="figures/IMG_20261105_121741.jpg" loading="lazy" alt="Figure 58: Wrapping dry fiberglass cloth around the airframe tube.">
+                        <img src="figures/IMG_20261105_121746.jpg" loading="lazy" alt="Figure 59: Initial epoxy resin wet-out on fiberglass cloth.">
+                        <img src="figures/IMG_20261105_210004_3.jpg" loading="lazy" alt="Figure 60: Checking airframe alignment on rotation mandrel.">
+                        <img src="figures/IMG_20261105_210004_5.jpg" loading="lazy" alt="Figure 61: Spreading and squeegeeing epoxy resin across fiberglass weave.">
+                        <img src="figures/IMG_20261105_210004_9).jpg" loading="lazy" alt="Figure 62: Full airframe fiberglass layup in progress.">
+                        <img src="figures/IMG_20261105_210004_10).jpg" loading="lazy" alt="Figure 63: Rotating the airframe tube on sawhorse stand while curing.">
+                        <img src="figures/IMG_20261105_210004_14).jpg" loading="lazy" alt="Figure 64: Inspecting fiberglass lamination and resin saturation.">
+                        <img src="figures/IMG_20261105_210004_15).jpg" loading="lazy" alt="Figure 65: Finished composite fiberglass layer curing on mandrel.">
+                        <img src="figures/IMG_20261105_210004_16).jpg" loading="lazy" alt="Figure 66: Smoothing the fiberglass seam along the body tube.">
+                        <img src="figures/IMG_20261110_1946283.jpg" loading="lazy" alt="Figure 67: Assembling and clamping wooden rocket fin cores.">
+                        <img src="figures/IMG_20261110_1946284.jpg" loading="lazy" alt="Figure 68: Three cut wooden rocket fins prior to fiberglassing.">
+                        <img src="figures/IMG_20261110_194628.jpg" loading="lazy" alt="Figure 69: Measuring and cutting wood fin cores.">
+                        <img src="figures/IMG_20261113_122334.jpg" loading="lazy" alt="Figure 70: Assembling the 54 mm motor mount tube and centering rings.">
+                        <img src="figures/IMG_20261113_1223341).jpg" loading="lazy" alt="Figure 71: Motor mount tube with wooden centering rings installed.">
+                        <img src="figures/IMG_20261113_1223342).jpg" loading="lazy" alt="Figure 72: Wooden rocket fins clamped flat during lamination.">
+                        <img src="figures/IMG_20261113_1223343).jpg" loading="lazy" alt="Figure 73: Fiberglass cloth layered over wooden fin core.">
+                        <img src="figures/IMG_20261113_1223344).jpg" loading="lazy" alt="Figure 74: Applying epoxy and fiberglass layers onto wooden rocket fins.">
                     </div>
                 </div>
 
@@ -2761,15 +2882,15 @@
                 <div class="direct-figure-item">
                     <h4 class="subheading-title">Altitude &amp; Thrust Profile vs. Flight Time</h4>
                     <p>Cesaroni K935-P motor burn and coast phase reaching a simulated apogee of 603 m (~2,000 ft AGL) at t = 12 seconds with dual-deployment parachute staging.</p>
-                    <img src="figures/Picture4.png" loading="lazy" alt="Figure 68: OpenRocket simulated altitude and thrust profile vs. flight time." class="direct-figure-img">
-                    <div class="direct-figure-caption">Figure 68: OpenRocket simulated altitude and thrust profile vs. flight time.</div>
+                    <img src="figures/Picture4.png" loading="lazy" alt="Figure 75: OpenRocket simulated altitude and thrust profile vs. flight time." class="direct-figure-img">
+                    <div class="direct-figure-caption">Figure 75: OpenRocket simulated altitude and thrust profile vs. flight time.</div>
                 </div>
 
                 <div class="direct-figure-item">
                     <h4 class="subheading-title">Variable Wind Speed Stability Simulation</h4>
                     <p>Trajectory simulation under 13 mph 90-degree crosswinds increasing with altitude, showing center of gravity forward of center of pressure with stability above 1.0 caliber throughout boost.</p>
-                    <img src="figures/Picture5.png" loading="lazy" alt="Figure 69: OpenRocket variable wind speed stability simulation. Note: The stability margin drop to -7.5 calibers at t = 12 s represents apogee separation and drogue parachute deployment in the simulation." class="direct-figure-img">
-                    <div class="direct-figure-caption">Figure 69: OpenRocket variable wind speed stability simulation. Note: The stability margin drop to -7.5 calibers at t = 12 s represents apogee separation and drogue parachute deployment in the simulation.</div>
+                    <img src="figures/Picture5.png" loading="lazy" alt="Figure 76: OpenRocket variable wind speed stability simulation. Note: The stability margin drop to -7.5 calibers at t = 12 s represents apogee separation and drogue parachute deployment in the simulation." class="direct-figure-img">
+                    <div class="direct-figure-caption">Figure 76: OpenRocket variable wind speed stability simulation. Note: The stability margin drop to -7.5 calibers at t = 12 s represents apogee separation and drogue parachute deployment in the simulation.</div>
                 </div>
             </div>
 
@@ -2794,25 +2915,26 @@
 
                 <div class="gallery-category-title" data-category="rocket-build">Fiberglass Rocket Construction &amp; Alignment Tooling</div>
                 <div class="true-gallery-grid" data-category="rocket-build">
-                    <img src="figures/IMG_20261105_2100048.jpg" loading="lazy" alt="Figure 49: 3D-printed internal spoke-hub rotation alignment mounts.">
-                    <img src="figures/20261104_150920.jpg" loading="lazy" alt="Figure 50: Rocket body tube mounted on horizontal PVC rotation mandrel.">
-                    <img src="figures/IMG_20261105_121741.jpg" loading="lazy" alt="Figure 51: Wrapping dry fiberglass cloth around the airframe tube.">
-                    <img src="figures/IMG_20261105_121746.jpg" loading="lazy" alt="Figure 52: Initial epoxy resin wet-out on fiberglass cloth.">
-                    <img src="figures/IMG_20261105_210004_3.jpg" loading="lazy" alt="Figure 53: Checking airframe alignment on rotation mandrel.">
-                    <img src="figures/IMG_20261105_210004_5.jpg" loading="lazy" alt="Figure 54: Spreading and squeegeeing epoxy resin across fiberglass weave.">
-                    <img src="figures/IMG_20261105_210004_9).jpg" loading="lazy" alt="Figure 55: Full airframe fiberglass layup in progress.">
-                    <img src="figures/IMG_20261105_210004_10).jpg" loading="lazy" alt="Figure 56: Rotating the airframe tube on sawhorse stand while curing.">
-                    <img src="figures/IMG_20261105_210004_14).jpg" loading="lazy" alt="Figure 57: Inspecting fiberglass lamination and resin saturation.">
-                    <img src="figures/IMG_20261105_210004_15).jpg" loading="lazy" alt="Figure 58: Finished composite fiberglass layer curing on mandrel.">
-                    <img src="figures/IMG_20261105_210004_16).jpg" loading="lazy" alt="Figure 59: Smoothing the fiberglass seam along the body tube.">
-                    <img src="figures/IMG_20261110_1946283.jpg" loading="lazy" alt="Figure 60: Assembling and clamping wooden rocket fin cores.">
-                    <img src="figures/IMG_20261110_1946284.jpg" loading="lazy" alt="Figure 61: Three cut wooden rocket fins prior to fiberglassing.">
-                    <img src="figures/IMG_20261110_194628.jpg" loading="lazy" alt="Figure 62: Measuring and cutting wood fin cores.">
-                    <img src="figures/IMG_20261113_122334.jpg" loading="lazy" alt="Figure 63: Assembling the 54 mm motor mount tube and centering rings.">
-                    <img src="figures/IMG_20261113_1223341).jpg" loading="lazy" alt="Figure 64: Motor mount tube with wooden centering rings installed.">
-                    <img src="figures/IMG_20261113_1223342).jpg" loading="lazy" alt="Figure 65: Wooden rocket fins clamped flat during lamination.">
-                    <img src="figures/IMG_20261113_1223343).jpg" loading="lazy" alt="Figure 66: Fiberglass cloth layered over wooden fin core.">
-                    <img src="figures/IMG_20261113_1223344).jpg" loading="lazy" alt="Figure 67: Applying epoxy and fiberglass layers onto wooden rocket fins.">
+                    <img src="figures/IMG_20261105_2100048.jpg" loading="lazy" alt="Figure 56: 3D-printed internal spoke-hub rotation alignment mounts.">
+                    <img src="figures/20261104_150920.jpg" loading="lazy" alt="Figure 57: Rocket body tube mounted on horizontal PVC rotation mandrel.">
+                    <img src="figures/IMG_20261105_121741.jpg" loading="lazy" alt="Figure 58: Wrapping dry fiberglass cloth around the airframe tube.">
+                    <img src="figures/IMG_20261105_121746.jpg" loading="lazy" alt="Figure 59: Initial epoxy resin wet-out on fiberglass cloth.">
+                    <img src="figures/IMG_20261105_210004_3.jpg" loading="lazy" alt="Figure 60: Checking airframe alignment on rotation mandrel.">
+                    <img src="figures/IMG_20261105_210004_5.jpg" loading="lazy" alt="Figure 61: Spreading and squeegeeing epoxy resin across fiberglass weave.">
+                    <img src="figures/IMG_20261105_210004_9).jpg" loading="lazy" alt="Figure 62: Full airframe fiberglass layup in progress.">
+                    <img src="figures/IMG_20261105_210004_10).jpg" loading="lazy" alt="Figure 63: Rotating the airframe tube on sawhorse stand while curing.">
+                    <img src="figures/IMG_20261105_210004_14).jpg" loading="lazy" alt="Figure 64: Inspecting fiberglass lamination and resin saturation.">
+                    <img src="figures/IMG_20261105_210004_15).jpg" loading="lazy" alt="Figure 65: Finished composite fiberglass layer curing on mandrel.">
+                    <img src="figures/IMG_20261105_210004_16).jpg" loading="lazy" alt="Figure 66: Smoothing the fiberglass seam along the body tube.">
+                    <img src="figures/IMG_20261110_1946283.jpg" loading="lazy" alt="Figure 67: Assembling and clamping wooden rocket fin cores.">
+                    <img src="figures/IMG_20261110_1946284.jpg" loading="lazy" alt="Figure 68: Three cut wooden rocket fins prior to fiberglassing.">
+                    <img src="figures/IMG_20261110_194628.jpg" loading="lazy" alt="Figure 69: Measuring and cutting wood fin cores.">
+                    <img src="figures/IMG_20261113_122334.jpg" loading="lazy" alt="Figure 70: Assembling the 54 mm motor mount tube and centering rings.">
+                    <img src="figures/IMG_20261113_1223341).jpg" loading="lazy" alt="Figure 71: Motor mount tube with wooden centering rings installed.">
+                    <img src="figures/IMG_20261113_1223342).jpg" loading="lazy" alt="Figure 72: Wooden rocket fins clamped flat during lamination.">
+                    <img src="figures/IMG_20261113_1223343).jpg" loading="lazy" alt="Figure 73: Fiberglass cloth layered over wooden fin core.">
+                    <img src="figures/IMG_20261113_1223344).jpg" loading="lazy" alt="Figure 74: Applying epoxy and fiberglass layers onto wooden rocket fins.">
+                    <img src="figures/Picture3.png" loading="lazy" alt="Figure 77: LOC Precision 7.51-inch airframe and component order.">
                 </div>
 
                 <div class="gallery-category-title" data-category="glider-prototypes">RAPTOR Mini Laboratory Prototypes &amp; Benchtop Assemblies</div>
@@ -2822,12 +2944,14 @@
                     <img src="figures/20261023_131244.jpg" loading="lazy" alt="Figure 10: Version 1 physical prototype in stowed launch configuration.">
                     <img src="figures/20261023_125634.jpg" loading="lazy" alt="Figure 11: Version 1 benchtop wing fitment and alignment check.">
                     <img src="figures/IMG_20261023_164817709_HDR.jpg" loading="lazy" alt="Figure 12: Overhead planform view of assembled Version 1 prototype.">
-                    <img src="figures/20261120_082030(0).jpg" loading="lazy" alt="Figure 18: Assembled Version 2 RAPTOR Mini printed in ASA Aero and PETG (isometric view).">
-                    <img src="figures/20261120_082030.jpg" loading="lazy" alt="Figure 19: Version 2 RAPTOR Mini showing white ASA Aero body and gray PETG parts.">
-                    <img src="figures/20261120_082043.jpg" loading="lazy" alt="Figure 20: Top-down planform view of the assembled Version 2 RAPTOR Mini.">
-                    <img src="figures/20261120_082055.jpg" loading="lazy" alt="Figure 21: Overhead view of Version 2 RAPTOR Mini showing wing geometry and ailerons.">
-                    <img src="figures/20261120_082108.jpg" loading="lazy" alt="Figure 22: Front view of Version 2 RAPTOR Mini showing nose cooling grill vents and winglets.">
-                    <img src="figures/IMG_20261110_1946282.jpg" loading="lazy" alt="Figure 25: This is our first time printing ASA Aero, and it weighs 194 grams.">
+                    <img src="figures/20261117_114936.jpg" loading="lazy" alt="Figure 18: Version 2 3D-printed wing pivot mount and retention hardware assembly.">
+                    <img src="figures/20261117_114956.jpg" loading="lazy" alt="Figure 19: Version 2 PETG fuselage housing alongside wing swivel plate and hardware.">
+                    <img src="figures/20261117_133704.jpg" loading="lazy" alt="Figure 20: Fitting and clearing the Bambu Lab ASA Aero nosecone cooling vents.">
+                    <img src="figures/20261119_153600.jpg" loading="lazy" alt="Figure 21: Assembled RAPTOR Mini Version 2 prototype on the workshop bench.">
+                    <img src="figures/20261120_082030.jpg" loading="lazy" alt="Figure 22: Version 2 RAPTOR Mini showing white ASA Aero body and gray PETG parts.">
+                    <img src="figures/20261120_082055.jpg" loading="lazy" alt="Figure 23: Overhead view of Version 2 RAPTOR Mini showing wing geometry and ailerons.">
+                    <img src="figures/20261120_082108.jpg" loading="lazy" alt="Figure 24: Front view of Version 2 RAPTOR Mini showing nose cooling grill vents and winglets.">
+                    <img src="figures/IMG_20261110_1946282.jpg" loading="lazy" alt="Figure 27: This is our first time printing ASA Aero, and it weighs 194 grams.">
                 </div>
 
                 <div class="gallery-category-title" data-category="cad-drawings">RAPTOR Mini CAD Models, Schematics &amp; 4-View Drawings</div>
@@ -2841,62 +2965,70 @@
                     <img src="figures/Capture40.PNG" loading="lazy" alt="Figure 15: Version 2 front elevation CAD view.">
                     <img src="figures/Capture41.PNG" loading="lazy" alt="Figure 16: Version 2 top planform view with cooling vents.">
                     <img src="figures/Capture57.PNG" loading="lazy" alt="Figure 17: Version 2 wing cross-section view showing internal channels for the carbon fiber reinforcement rods.">
-                    <img src="figures/v2FlightOrientation4-View.png" loading="lazy" alt="Figure 23: RAPTOR Mini 4-view drawing in flight configuration.">
-                    <img src="figures/v2LaunchOrientation4-View.png" loading="lazy" alt="Figure 24: RAPTOR Mini 4-view drawing in stowed launch configuration.">
-                    <img src="figures/RAPTOR_Mini_Schematic.png" loading="lazy" alt="Figure 26: RAPTOR Mini avionics electrical schematic.">
-                    <img src="figures/Capture49.PNG" loading="lazy" alt="Figure 70: RAPTOR Mini wireframe CAD.">
-                    <img src="figures/Capture24.PNG" loading="lazy" alt="Figure 71: RAPTOR Mini isometric CAD.">
-                    <img src="figures/Picture11.png" loading="lazy" alt="Figure 72: RAPTOR Mini 4-view drawing (flight orientation).">
-                    <img src="figures/Picture12.png" loading="lazy" alt="Figure 73: RAPTOR Mini 4-view drawing (launch orientation).">
-                    <img src="figures/eng_drawing_flight_v2.png" loading="lazy" alt="Figure 74: RAPTOR Mini line 4-view drawing (flight configuration).">
-                    <img src="figures/eng_drawing_launch.png" loading="lazy" alt="Figure 75: RAPTOR Mini line 4-view drawing (launch configuration).">
+                    <img src="figures/v2FlightOrientation4-View.png" loading="lazy" alt="Figure 25: RAPTOR Mini 4-view drawing in flight configuration.">
+                    <img src="figures/v2LaunchOrientation4-View.png" loading="lazy" alt="Figure 26: RAPTOR Mini 4-view drawing in stowed launch configuration.">
+                    <img src="figures/RAPTOR_Mini_Schematic.png" loading="lazy" alt="Figure 28: RAPTOR Mini avionics electrical schematic.">
+                    <img src="figures/Capture49.PNG" loading="lazy" alt="Figure 78: RAPTOR Mini wireframe CAD.">
+                    <img src="figures/Capture24.PNG" loading="lazy" alt="Figure 79: RAPTOR Mini isometric CAD.">
+                    <img src="figures/Picture11.png" loading="lazy" alt="Figure 80: RAPTOR Mini 4-view drawing (flight orientation).">
+                    <img src="figures/Picture12.png" loading="lazy" alt="Figure 81: RAPTOR Mini 4-view drawing (launch orientation).">
+                    <img src="figures/eng_drawing_flight_v2.png" loading="lazy" alt="Figure 82: RAPTOR Mini line 4-view drawing (flight configuration).">
+                    <img src="figures/eng_drawing_launch.png" loading="lazy" alt="Figure 83: RAPTOR Mini line 4-view drawing (launch configuration).">
                 </div>
 
                 <div class="gallery-category-title" data-category="cad-drawings">RAPTOR Mega CAD Models, OpenRocket &amp; Engineering Drawings</div>
                 <div class="true-gallery-grid" data-category="cad-drawings">
                     <img src="figures/Picture1.png" loading="lazy" alt="Figure 1 depicts the complete mission flight profile, illustrating the RAPTOR Mega launch to apogee, pneumatic payload separation, RAPTOR Mini descent and independent recoveries for both vehicles.">
                     <img src="figures/Pictudddre1.png" loading="lazy" alt="Figure 2 displays a 3D CAD of the post-deployment RAPTOR Mini drone with wings expanded, nosecone separation, rail-guided glider release, and booster airframe staging.">
-                    <img src="figures/Capture44.PNG" loading="lazy" alt="Figure 44: Full Side View showing the forward nosecone, payload bay, and fin section.">
-                    <img src="figures/RAPTOR3-View.png" loading="lazy" alt="Figure 45: RAPTOR Rocket Engineering Drawing - Overall Height: 110.0 in | Body Diameter: 7.51 in | Fin Span Width: 20.0 in.">
-                    <img src="figures/Capture37.PNG" loading="lazy" alt="Figure 46: Full RAPTOR Mega rocket isometric CAD assembly.">
-                    <img src="figures/Capture47.PNG" loading="lazy" alt="Figure 47: Full RAPTOR Mega rocket with transparent payload bay showing stowed glider.">
-                    <img src="figures/RAPTOR_Schematic.png" loading="lazy" alt="Figure 48: RAPTOR Mega rocket avionics electrical schematic.">
-                    <img src="figures/Picture4.png" loading="lazy" alt="Figure 68: OpenRocket simulated altitude and thrust profile vs. flight time.">
-                    <img src="figures/Picture5.png" loading="lazy" alt="Figure 69: OpenRocket variable wind speed stability simulation. Note: The stability margin drop to -7.5 calibers at t = 12 s represents apogee separation and drogue parachute deployment in the simulation.">
-                    <img src="figures/Picture2.png" loading="lazy" alt="Figure 76: OpenRocket launch vehicle configuration and stability summary.">
-                    <img src="figures/Capture45.PNG" loading="lazy" alt="Figure 77: Full rocket exploded staging assembly.">
-                    <img src="figures/Capture48.PNG" loading="lazy" alt="Figure 78: RAPTOR Mega rocket wireframe CAD.">
-                    <img src="figures/rocket_eng_drawing.png" loading="lazy" alt="Figure 79: RAPTOR Mega rocket engineering 3-view drawing.">
+                    <img src="figures/Capture44.PNG" loading="lazy" alt="Figure 51: Full Side View showing the forward nosecone, payload bay, and fin section.">
+                    <img src="figures/RAPTOR3-View.png" loading="lazy" alt="Figure 52: RAPTOR Rocket Engineering Drawing - Overall Height: 110.0 in | Body Diameter: 7.51 in | Fin Span Width: 20.0 in.">
+                    <img src="figures/Capture37.PNG" loading="lazy" alt="Figure 53: Full RAPTOR Mega rocket isometric CAD assembly.">
+                    <img src="figures/Capture47.PNG" loading="lazy" alt="Figure 54: Full RAPTOR Mega rocket with transparent payload bay showing stowed glider.">
+                    <img src="figures/RAPTOR_Schematic.png" loading="lazy" alt="Figure 55: RAPTOR Mega rocket avionics electrical schematic.">
+                    <img src="figures/Picture4.png" loading="lazy" alt="Figure 75: OpenRocket simulated altitude and thrust profile vs. flight time.">
+                    <img src="figures/Picture5.png" loading="lazy" alt="Figure 76: OpenRocket variable wind speed stability simulation. Note: The stability margin drop to -7.5 calibers at t = 12 s represents apogee separation and drogue parachute deployment in the simulation.">
+                    <img src="figures/Picture2.png" loading="lazy" alt="Figure 84: OpenRocket launch vehicle configuration and stability summary.">
+                    <img src="figures/Capture45.PNG" loading="lazy" alt="Figure 85: Full rocket exploded staging assembly.">
+                    <img src="figures/Capture48.PNG" loading="lazy" alt="Figure 86: RAPTOR Mega rocket wireframe CAD.">
+                    <img src="figures/rocket_eng_drawing.png" loading="lazy" alt="Figure 87: RAPTOR Mega rocket engineering 3-view drawing.">
                 </div>
 
                 <div class="gallery-category-title" data-category="cfd-plots">Aerodynamic CFD Flow Studies &amp; MATLAB Plots</div>
                 <div class="true-gallery-grid" data-category="cfd-plots">
-                    <img src="Simulationfiles/RaptorMiniV2/PulsePathlinesv2.gif" loading="lazy" alt="Figure 27: Animated pathline pulses across the RAPTOR Mini V2.">
-                    <img src="Simulationfiles/RaptorMiniV2/RaptorMiniV2Aerodynamics.png" loading="lazy" alt="Figure 28: RAPTOR Mini V2 lift, drag, and lift-to-drag efficiency results from ANSYS graphed in MATLAB.">
-                    <img src="Simulationfiles/RaptorMiniV2/velocityPathlines.png" loading="lazy" alt="Figure 29: Velocity pathline ribbons around the RAPTOR Mini V2.">
-                    <img src="Simulationfiles/RaptorMiniV2/StaticPressureContor.png" loading="lazy" alt="Figure 30: Upper wing static pressure contour showing low-pressure suction.">
-                    <img src="Simulationfiles/RaptorMiniV2/StaticPressureContorUnderSide.png" loading="lazy" alt="Figure 31: Underside static pressure contour showing higher pressure beneath the wing.">
-                    <img src="Simulationfiles/RaptorMiniV2/MagVelocityContorSide.png" loading="lazy" alt="Figure 32: Centerline velocity magnitude contour with CFD mesh.">
-                    <img src="Simulationfiles/RaptorMiniV2/WallShearStressContor.png" loading="lazy" alt="Figure 33: Skin friction and wall shear stress contour across the V2 airframe.">
-                    <img src="Simulationfiles/RaptorMiniV2/pressurePathlines.png" loading="lazy" alt="Figure 34: Pressure pathlines across the RAPTOR Mini V2 wing and fuselage.">
-                    <img src="Simulationfiles/EfficiencyComparisonMini V1vsMiniV2.png" loading="lazy" alt="Figure 35: Glide efficiency comparison between V1 and V2 at 4-degree angle of attack.">
-                    <img src="Simulationfiles/EfficiencyGain.png" loading="lazy" alt="Figure 36: Percent efficiency gain from Version 1 to Version 2.">
-                    <img src="Simulationfiles/Mini V1vsMiniV2.png" loading="lazy" alt="Figure 37: Lift force comparison between Version 1 and Version 2.">
-                    <img src="Simulationfiles/Mini V1vsMiniV2drag.png" loading="lazy" alt="Figure 38: Drag force comparison between Version 1 and Version 2.">
-                    <img src="Simulationfiles/RaptorMiniV1/RaptorMiniV1Aerodynamics.png" loading="lazy" alt="Figure 39: RAPTOR Mini V1 baseline lift, drag, and lift-to-drag efficiency curves.">
-                    <img src="Simulationfiles/RaptorMiniV1/iso2.png" loading="lazy" alt="Figure 80: V1 airframe surface pressure contours.">
-                    <img src="Simulationfiles/RaptorMiniV1/iso3.png" loading="lazy" alt="Figure 81: V1 downstream wake velocity gradients.">
-                    <img src="Simulationfiles/RaptorMiniV1/front2.png" loading="lazy" alt="Figure 82: V1 nose cone inflow velocity.">
-                    <img src="Simulationfiles/RaptorMiniV1/wing_tip_vector.png" loading="lazy" alt="Figure 83: V1 wingtip vortex vector distribution.">
+                    <img src="Simulationfiles/RaptorMiniV2/Neutual_point_MATLAB.png" loading="lazy" alt="Figure 29: RAPTOR Mini neutral point, static margin about CG, and cruise lift and efficiency curves plotted in MATLAB.">
+                    <img src="Simulationfiles/RaptorMiniV2/PulsePathlinesv2.gif" loading="lazy" alt="Figure 30: Animated pathline pulses across the RAPTOR Mini V2.">
+                    <img src="Simulationfiles/RaptorMiniV2/RaptorMiniV2Aerodynamics.png" loading="lazy" alt="Figure 31: RAPTOR Mini V2 lift, drag, and lift-to-drag efficiency results from ANSYS graphed in MATLAB.">
+                    <img src="Simulationfiles/RaptorMiniV2/velocityPathlines.png" loading="lazy" alt="Figure 32: Velocity pathline ribbons around the RAPTOR Mini V2.">
+                    <img src="Simulationfiles/RaptorMiniV2/StaticPressureContor.png" loading="lazy" alt="Figure 33: Upper wing static pressure contour showing low-pressure suction.">
+                    <img src="Simulationfiles/RaptorMiniV2/StaticPressureContorUnderSide.png" loading="lazy" alt="Figure 34: Underside static pressure contour showing higher pressure beneath the wing.">
+                    <img src="Simulationfiles/RaptorMiniV2/vectorsymmetry.png" loading="lazy" alt="Figure 35: Centerline velocity magnitude contour slice of the RAPTOR Mini V2.">
+                    <img src="Simulationfiles/RaptorMiniV2/WallShearStressContor.png" loading="lazy" alt="Figure 36: Skin friction and wall shear stress contour across the V2 airframe.">
+                    <img src="Simulationfiles/RaptorMiniV2/pressurePathlines.png" loading="lazy" alt="Figure 37: Pressure pathlines across the RAPTOR Mini V2 wing and fuselage.">
+                    <img src="Simulationfiles/EfficiencyComparisonMini V1vsMiniV2.png" loading="lazy" alt="Figure 38: Glide efficiency comparison between V1 and V2 at 4-degree angle of attack.">
+                    <img src="Simulationfiles/EfficiencyGain.png" loading="lazy" alt="Figure 39: Percent efficiency gain from Version 1 to Version 2.">
+                    <img src="Simulationfiles/Mini V1vsMiniV2.png" loading="lazy" alt="Figure 40: Lift force comparison between Version 1 and Version 2.">
+                    <img src="Simulationfiles/Mini V1vsMiniV2drag.png" loading="lazy" alt="Figure 41: Drag force comparison between Version 1 and Version 2.">
+                    <img src="Simulationfiles/RaptorMiniV2/velocityPathlines_front_wholeplane.png" loading="lazy" alt="Figure 42: RAPTOR Mini V2 front-view full-plane velocity pathlines.">
+                    <img src="Simulationfiles/RaptorMiniV1/front.png" loading="lazy" alt="Figure 43: RAPTOR Mini V1 front-view full-plane velocity pathlines.">
+                    <img src="Simulationfiles/RaptorMiniV1/RaptorMiniV1Aerodynamics.png" loading="lazy" alt="Figure 44: RAPTOR Mini V1 baseline lift, drag, and lift-to-drag efficiency curves.">
+                    <img src="Simulationfiles/RaptorMiniV1/velolctiy_Pathlines.png" loading="lazy" alt="Figure 45: RAPTOR Mini V1 velocity pathlines.">
+                    <img src="Simulationfiles/RaptorMiniV1/pressure_contour_iso.png" loading="lazy" alt="Figure 46: RAPTOR Mini V1 upper surface static pressure contour.">
+                    <img src="Simulationfiles/RaptorMiniV1/pressure_contour_lower.png" loading="lazy" alt="Figure 47: RAPTOR Mini V1 underside static pressure contour.">
+                    <img src="Simulationfiles/RaptorMiniV1/velocity_contour_slice.png" loading="lazy" alt="Figure 48: RAPTOR Mini V1 centerline velocity magnitude contour.">
+                    <img src="Simulationfiles/RaptorMiniV1/shear_stress_contour.png" loading="lazy" alt="Figure 49: RAPTOR Mini V1 wall shear stress contour.">
+                    <img src="Simulationfiles/RaptorMiniV1/Pressure_Pathlines.png" loading="lazy" alt="Figure 50: RAPTOR Mini V1 pressure pathlines.">
                 </div>
 
                 <div class="gallery-category-title" data-category="milestones-logos">Presentation Milestones, Logos &amp; Hardware Archives</div>
                 <div class="true-gallery-grid" data-category="milestones-logos">
-                    <img src="figures/20261023_133642.jpg" loading="lazy" alt="Figure 3: Project RAPTOR Team at Midterm Presentation.">
-                    <img src="figures/Picture3.png" loading="lazy" alt="Figure 84: LOC Precision 7.51-inch airframe and component order.">
-                    <img src="figures/raptor_logo.png" loading="lazy" alt="Figure 85: Project RAPTOR logo.">
-                    <img src="figures/NAU_Steve Sanghi College of Engineering_primary_282_3514.png" loading="lazy" alt="Figure 86: NAU Steve Sanghi College of Engineering primary logo." class="gallery-dark-bg">
-                    <img src="figures/steveSanghiWhiteLogo.png" loading="lazy" alt="Figure 87: NAU Steve Sanghi College of Engineering white logo." class="gallery-dark-bg">
+                    <img src="figures/IMG_20261120_1721152).jpg" loading="lazy" alt="Figure 3: Project RAPTOR Team at FEST 2026 Showcase.">
+                    <img src="figures/20261120_130107.jpg" loading="lazy" alt="Figure 88: Project RAPTOR Team presenting at FEST 2026.">
+                    <img src="figures/IMG_20261120_1721153).jpg" loading="lazy" alt="Figure 89: Project RAPTOR booth and display at FEST 2026.">
+                    <img src="figures/20261023_133642.jpg" loading="lazy" alt="Figure 90: Project RAPTOR Team at Midterm Presentation.">
+                    <img src="figures/Blue_backQRcode.png" loading="lazy" alt="Figure 91: This website QR code." class="gallery-qr-bg">
+                    <img src="figures/raptor_logo.png" loading="lazy" alt="Figure 92: Project RAPTOR logo.">
+                    <img src="figures/NAU_Steve Sanghi College of Engineering_primary_282_3514.png" loading="lazy" alt="Figure 93: NAU Steve Sanghi College of Engineering primary logo." class="gallery-dark-bg">
+                    <img src="figures/steveSanghiWhiteLogo.png" loading="lazy" alt="Figure 94: NAU Steve Sanghi College of Engineering white logo." class="gallery-dark-bg">
                 </div>
             </div>
 
@@ -2911,7 +3043,22 @@
                 </p>
 
                 <div class="doc-group-heading jump-target" id="docs-reports">Technical Reports</div>
-                <div class="document-grid-2">
+                <div class="document-grid-3">
+                    <div class="doc-card">
+                        <div class="doc-card-header">
+                            <i class="fa-solid fa-file-pdf doc-icon-pdf"></i>
+                            <div class="doc-details">
+                                <h4>RAPTOR Mini Preliminary Design Review</h4>
+                                <p>Published: December 2026 (PDF)<br>Preliminary design review covering RAPTOR Mini airframe architecture, wing swivel mechanics, avionics, and CFD/stability analysis.</p>
+                            </div>
+                        </div>
+                        <div class="doc-btn-group">
+                            <button type="button" class="btn-view" onclick="loadPdf('RAPTOR_Mini_Preliminary_Design_Review.pdf', 'RAPTOR Mini Preliminary Design Review (PDF)', this)"><i class="fa-solid fa-eye"></i> View Inline</button>
+                            <a href="RAPTOR_Mini_Preliminary_Design_Review.pdf" target="_blank" rel="noopener" class="btn-new-tab"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open in New Tab</a>
+                            <a href="RAPTOR_Mini_Preliminary_Design_Review.pdf" download="RAPTOR_Mini_Preliminary_Design_Review.pdf" class="btn-download"><i class="fa-solid fa-download"></i> Download</a>
+                        </div>
+                    </div>
+
                     <div class="doc-card">
                         <div class="doc-card-header">
                             <i class="fa-solid fa-file-pdf doc-icon-pdf"></i>
@@ -2997,6 +3144,7 @@
                             <i class="fa-solid fa-file-pdf text-danger me-2"></i><span id="current-doc-label">Midterm Progress Report (PDF)</span>
                         </h3>
                         <div class="pdf-switcher-tabs">
+                            <button type="button" class="pdf-tab-btn" data-pdf="RAPTOR_Mini_Preliminary_Design_Review.pdf" id="btn-tab-mini-pdr" onclick="loadPdf('RAPTOR_Mini_Preliminary_Design_Review.pdf', 'RAPTOR Mini Preliminary Design Review (PDF)', this)"><i class="fa-solid fa-file-lines"></i> Mini PDR</button>
                             <button type="button" class="pdf-tab-btn active" data-pdf="midterm_report.pdf" id="btn-tab-midterm" onclick="loadPdf('midterm_report.pdf', 'Midterm Progress Report (PDF)', this)"><i class="fa-solid fa-file-lines"></i> Midterm Report</button>
                             <button type="button" class="pdf-tab-btn" data-pdf="project_proposal.pdf" id="btn-tab-proposal" onclick="loadPdf('project_proposal.pdf', 'Capstone Project Proposal (PDF)', this)"><i class="fa-solid fa-file-lines"></i> Capstone Proposal</button>
                             <button type="button" class="pdf-tab-btn" data-pdf="Project_RAPTOR_FEST_26_Poster.pdf" id="btn-tab-poster" onclick="loadPdf('Project_RAPTOR_FEST_26_Poster.pdf', 'Project RAPTOR FEST 2026 Poster (PDF)', this)"><i class="fa-solid fa-file-lines"></i> FEST 2026 Poster</button>
@@ -3027,7 +3175,7 @@
                 <div>
                     <strong>Project RAPTOR - Autonomous Apogee-Deployed Glider Rocket</strong>
                     <p style="margin-top: 4px; font-size: 0.8rem; color: #94a3b8;">Northern Arizona University | The Steve Sanghi College of Engineering</p>
-                    <p style="margin-top: 4px; font-size: 0.8rem; color: var(--nau-gold);"><i class="fa-regular fa-clock me-1"></i> Website Last Edited: November 20, 2026</p>
+                    <p style="margin-top: 4px; font-size: 0.8rem; color: var(--nau-gold);"><i class="fa-regular fa-clock me-1"></i> Website Last Edited: December 3, 2026</p>
                 </div>
             </div>
             <div>
@@ -3070,7 +3218,6 @@
                   material.pbrMetallicRoughness.setMetallicFactor(0.2);
                 });
               }
-
               try {
                 const symbols = Object.getOwnPropertySymbols(viewer);
                 const sceneSym = symbols.find(s => s.description === 'scene');
@@ -3088,15 +3235,10 @@
                       m.needsUpdate = true;
                     }
                   });
-
                   if (obj.userData.hasEdgeOverlay || obj.children.some(c => c.userData && c.userData.isEdgeOverlay)) return;
 
                   const edgesGeo = new EdgesGeometry(obj.geometry, 10);
-                  const edgesMat = new LineBasicMaterial({
-                    color: 0xcbd5e1,
-                    transparent: true,
-                    opacity: 0.55
-                  });
+                  const edgesMat = new LineBasicMaterial({ color: 0xcbd5e1, transparent: true, opacity: 0.55 });
                   const lineSegments = new LineSegments(edgesGeo, edgesMat);
                   lineSegments.userData.isEdgeOverlay = true;
                   lineSegments.raycast = () => {};
@@ -3107,11 +3249,8 @@
                 if (typeof scene.queueRender === 'function') scene.queueRender();
                 const needsRenderSym = symbols.find(s => s.description === 'needsRender');
                 if (needsRenderSym) {
-                  if (typeof viewer[needsRenderSym] === 'function') {
-                    viewer[needsRenderSym]();
-                  } else {
-                    viewer[needsRenderSym] = true;
-                  }
+                  if (typeof viewer[needsRenderSym] === 'function') viewer[needsRenderSym]();
+                  else viewer[needsRenderSym] = true;
                 }
               } catch (err) {
                 console.warn('CAD edge overlay skipped:', err);
@@ -3147,9 +3286,7 @@
               if (!list || !toggleBtn) return;
               list.classList.toggle('mobile-open', open);
               toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-              toggleBtn.innerHTML = open
-                ? '<i class="fa-solid fa-xmark"></i> Close'
-                : '<i class="fa-solid fa-bars"></i> Menu';
+              toggleBtn.innerHTML = open ? '<i class="fa-solid fa-xmark"></i> Close' : '<i class="fa-solid fa-bars"></i> Menu';
             }
 
             function toggleMobileMenu() {
@@ -3195,7 +3332,6 @@
                 g.classList.toggle('visible-group', match);
                 if (match) g.classList.remove('collapsed');
               });
-
               document.querySelectorAll('.side-sublink').forEach(link => link.classList.remove('active'));
               if (activeLinkEl) {
                 activeLinkEl.classList.add('active');
@@ -3208,9 +3344,7 @@
             function scrollCurrentPageSection(sectionId, linkEl) {
               closeSideDrawer();
               const group = linkEl ? linkEl.closest('.side-group') : null;
-              if (group) {
-                group.querySelectorAll('.side-sublink').forEach(l => l.classList.remove('active'));
-              }
+              if (group) group.querySelectorAll('.side-sublink').forEach(l => l.classList.remove('active'));
               if (linkEl) linkEl.classList.add('active');
               const target = document.getElementById(sectionId);
               if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3228,14 +3362,10 @@
             function lazyLoadFramesForView(viewId) {
               if (viewId === 'documents-view') {
                 const pdfFrame = document.getElementById('inline-pdf-frame');
-                if (pdfFrame && !pdfFrame.getAttribute('src') && pdfFrame.dataset.src) {
-                  pdfFrame.src = pdfFrame.dataset.src;
-                }
+                if (pdfFrame && !pdfFrame.getAttribute('src') && pdfFrame.dataset.src) pdfFrame.src = pdfFrame.dataset.src;
               } else if (viewId === 'rocket-view') {
                 const mapFrame = document.getElementById('traphx-map-frame');
-                if (mapFrame && !mapFrame.getAttribute('src') && mapFrame.dataset.src) {
-                  mapFrame.src = mapFrame.dataset.src;
-                }
+                if (mapFrame && !mapFrame.getAttribute('src') && mapFrame.dataset.src) mapFrame.src = mapFrame.dataset.src;
               }
             }
 
@@ -3276,14 +3406,20 @@
 
               if (!opts.skipHash && VIEW_TO_HASH[viewId]) {
                 const nextHash = '#' + VIEW_TO_HASH[viewId];
-                if (window.location.hash !== nextHash) {
-                  history.pushState(null, '', nextHash);
-                }
+                if (window.location.hash !== nextHash) history.pushState(null, '', nextHash);
               }
 
-              if (!opts.skipScroll) {
-                instantScrollToNav();
-              }
+              if (!opts.skipScroll) instantScrollToNav();
+            }
+
+            function openDocInViewer(pdfUrl, labelText, tabId) {
+              switchView('documents-view', null, { skipScroll: true });
+              const tabBtn = tabId ? document.getElementById(tabId) : null;
+              loadPdf(pdfUrl, labelText, tabBtn);
+              setTimeout(() => {
+                const viewerCard = document.getElementById('docs-viewer');
+                if (viewerCard) viewerCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }, 60);
             }
 
             function goToTeamSection(buttonElement, options) {
@@ -3304,9 +3440,7 @@
               const teamSideLink = document.querySelector('.side-sublink[data-nav-view="team"]');
               showSidebarForView('overview-view', teamSideLink);
 
-              if (!opts.skipHash && window.location.hash !== '#team') {
-                history.pushState(null, '', '#team');
-              }
+              if (!opts.skipHash && window.location.hash !== '#team') history.pushState(null, '', '#team');
 
               setTimeout(() => {
                 const teamSec = document.getElementById('team-section');
@@ -3393,9 +3527,7 @@
               img.classList.toggle('zoomed', zoomed);
               stage.classList.toggle('zoomed', zoomed);
               if (btn) {
-                btn.innerHTML = zoomed
-                  ? '<i class="fa-solid fa-magnifying-glass-minus"></i> Zoom Out'
-                  : '<i class="fa-solid fa-magnifying-glass-plus"></i> Zoom In';
+                btn.innerHTML = zoomed ? '<i class="fa-solid fa-magnifying-glass-minus"></i> Zoom Out' : '<i class="fa-solid fa-magnifying-glass-plus"></i> Zoom In';
               }
             }
 
@@ -3422,7 +3554,7 @@
               setLightboxZoom(false);
               img.src = src;
               img.alt = altText;
-              img.style.background = (src.includes('steveSanghi') || src.includes('NAU_Steve')) ? '#002447' : '#ffffff';
+              img.style.background = (src.includes('steveSanghi') || src.includes('NAU_Steve') || src.includes('Blue_backQRcode')) ? '#002447' : '#ffffff';
               cap.textContent = altText;
               counter.textContent = (lightboxIndex + 1) + ' / ' + lightboxImages.length;
               if (fullLink) fullLink.href = src;
@@ -3433,7 +3565,7 @@
             }
 
             function openLightboxForImage(clickedImg) {
-              const groupSelector = '.true-gallery-grid, .v0-images-container, .clean-two-col-grid, .comparison-2x2-grid, .v1-clean-grid, .cfd-staggered-container';
+              const groupSelector = '.true-gallery-grid, .v0-images-container, .clean-two-col-grid, .comparison-2x2-grid, .front-pathlines-compare, .v1-clean-grid, .cfd-staggered-container';
               const grid = clickedImg.closest(groupSelector);
               if (grid) {
                 lightboxImages = Array.from(grid.querySelectorAll('img.lightbox-trigger'));
@@ -3505,9 +3637,7 @@
             document.addEventListener('click', function(e) {
               const navEl = document.querySelector('nav');
               const list = document.getElementById('nav-links-list');
-              if (list && list.classList.contains('mobile-open') && navEl && !navEl.contains(e.target)) {
-                closeMobileMenu();
-              }
+              if (list && list.classList.contains('mobile-open') && navEl && !navEl.contains(e.target)) closeMobileMenu();
             });
 
             document.addEventListener('keydown', function(e) {
